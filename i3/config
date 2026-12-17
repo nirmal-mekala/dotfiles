@@ -130,9 +130,9 @@ bindsym $mod+9 workspace number $ws9
 bindsym $mod+0 workspace number $ws10
 
 # app shortcuts via workspace
-# goal is xkbmap caps + e.g. B to workspace where Brave will be via Fkey
-bindsym F12 workspace number $ws2
-bindsym F11 workspace number $ws1
+# old goal was xkbmap caps + e.g. B to workspace where Brave will be via Fkey
+# bindsym F12 workspace number $ws2
+# bindsym F11 workspace number $ws1
 
 # move focused container to workspace
 bindsym $mod+Shift+1 move container to workspace number $ws1
