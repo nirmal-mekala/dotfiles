@@ -1,5 +1,5 @@
 !font
-XTerm*faceSize: 13
+XTerm*faceSize: 10
 XTerm*faceName: FiraCode Nerd Font Mono
 XTerm*eightBitInput: false
 XTerm*allowBoldFonts: false
