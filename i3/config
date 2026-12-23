@@ -30,13 +30,6 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 # and nm-applet is a desktop environment-independent system tray GUI for it.
 exec --no-startup-id nm-applet
 
-# Use pactl to adjust volume in PulseAudio.
-set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
-
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
@@ -229,3 +222,24 @@ bar {
 # 
 # bindsym XF86MonBrightnessUp exec --no-startup-id sudo light -A 10
 # bindsym XF86MonBrightnessDown exec --no-startup-id sudo light -U 10
+
+
+# Sample config.local from macbook pro 9,2 + openbsd
+# exec --no-startup-id xrdb -merge ~/.Xresources
+# exec_always --no-startup-id sh -c "feh --bg-tile --randomize /home/nirmal/.desktop-bg"
+# 
+# set $openbsd_refresh_i3status pkill -USR1 -x i3status
+# bindsym $mod+F10 exec --no-startup-id doas sh -c "/home/nirmal/.volume toggle && $openbsd_refresh_i3status"
+# bindsym $mod+F11 exec --no-startup-id doas sh -c "/home/nirmal/.volume down && $openbsd_refresh_i3status"
+# bindsym $mod+F12 exec --no-startup-id doas sh -c "/home/nirmal/.volume up && $openbsd_refresh_i3status"
+# bindsym $mod+F1 exec --no-startup-id doas sh -c "/home/nirmal/.brightness down"
+# bindsym $mod+F2 exec --no-startup-id doas sh -c "/home/nirmal/.brightness up"
+
+
+# Some previously global stuff removed on openbsd
+# Use pactl to adjust volume in PulseAudio.
+# set $refresh_i3status killall -SIGUSR1 i3status
+# bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
+# bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
+# bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+# bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
